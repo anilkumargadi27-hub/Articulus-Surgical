@@ -19,7 +19,7 @@ jobs:
       - run: sh windows.sh
 
   assignment-tag:
-    if: github.event.head_commit.message == 'test: verify assignment and record release evidence'
+    if: endsWith(github.event.head_commit.message, '[v1.0-assignment]')
     needs: geometry
     permissions:
       contents: write

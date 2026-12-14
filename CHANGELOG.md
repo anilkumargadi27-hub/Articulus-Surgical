@@ -11,3 +11,5 @@
 - Documented local builds, geometry derivations and controls with an actual browser capture.
 
 - Recorded clean-clone, numerical and logged-out deployment checks in the verification report.
+
+- Fixed the release workflow condition and validated the YAML before retrying.
