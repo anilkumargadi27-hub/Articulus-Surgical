@@ -7,3 +7,5 @@
 - Added native Windows targets, the browser canvas, interaction tests and a Render Blueprint.
 
 - Added optional ellipse fitting, browser and Windows controls, and native GUI subsystem linking.
+
+- Documented local builds, geometry derivations and controls with an actual browser capture.
