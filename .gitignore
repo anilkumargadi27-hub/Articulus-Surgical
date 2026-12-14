@@ -16,5 +16,6 @@ __pycache__/
 *.pdb
 *.o
 *.wasm
+!site/geometry.wasm
 .DS_Store
 Thumbs.db
