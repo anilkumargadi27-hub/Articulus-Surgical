@@ -1,0 +1,138 @@
+[
+  {
+    "id": "T01",
+    "text": "Use original C++ without third-party libraries",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "technical",
+    "mandatory": true,
+    "acceptance_test": "Inspect includes, link commands and wasm imports"
+  },
+  {
+    "id": "T02",
+    "text": "Provide build and run instructions for non-Windows development",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "deliverable",
+    "mandatory": true,
+    "acceptance_test": "Replay README in a fresh clone"
+  },
+  {
+    "id": "T03",
+    "text": "Prefer Windows development where possible",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "technical",
+    "mandatory": false,
+    "acceptance_test": "Compile Windows targets and record host"
+  },
+  {
+    "id": "D01",
+    "text": "Return solutions within seven days",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "deliverable",
+    "mandatory": true,
+    "acceptance_test": "Compare receipt and submission timestamps"
+  },
+  {
+    "id": "Q01",
+    "text": "Explain efficient algorithms and design",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "evaluation",
+    "mandatory": true,
+    "acceptance_test": "Review derivations, complexity and tests"
+  },
+  {
+    "id": "Q02",
+    "text": "Use clear naming, documentation and minimize globals, duplication and magic numbers",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "evaluation",
+    "mandatory": true,
+    "acceptance_test": "Review state ownership and shared constants"
+  },
+  {
+    "id": "R01",
+    "text": "One window with 20 by 20 initially gray points",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Count initial grid positions and colors"
+  },
+  {
+    "id": "R02",
+    "text": "Left press sets unsnapped center and drag updates radius",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Drag from a fractional grid coordinate and check preview"
+  },
+  {
+    "id": "R03",
+    "text": "Release replaces preview with nearest blue grid points",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Check final radius and selected set against a known boundary"
+  },
+  {
+    "id": "R04",
+    "text": "Draw thick blue original and thin red inner and outer circles",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Compare radii and pixel colors in completed raster"
+  },
+  {
+    "id": "R05",
+    "text": "Separate canvas and grid spaces",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Resize and verify geometry stays fixed"
+  },
+  {
+    "id": "R06",
+    "text": "New drag clears old result",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Start a second drag and verify empty selection"
+  },
+  {
+    "id": "F01",
+    "text": "Separate program with same initial grid",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Build two binaries and open fit view independently"
+  },
+  {
+    "id": "F02",
+    "text": "Click to toggle gray and blue points",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Select and deselect the same point"
+  },
+  {
+    "id": "F03",
+    "text": "G displays the best-fit circle",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Fit known points and a noisy sample, reject singular data"
+  },
+  {
+    "id": "F04",
+    "text": "C returns to the original grid",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": true,
+    "acceptance_test": "Check shape cleared and selection empty"
+  },
+  {
+    "id": "E01",
+    "text": "Extra credit for best-fit ellipse",
+    "source_file": "Assignment/Assignment.docx",
+    "type": "functional",
+    "mandatory": false,
+    "acceptance_test": "Fit rotated and axis-aligned samples"
+  }
+]
