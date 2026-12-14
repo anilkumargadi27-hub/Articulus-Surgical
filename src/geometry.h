@@ -1,7 +1,7 @@
 #pragma once
 
 // Coordinates are in grid steps. The origin is the upper left dot.
-enum Shape { Empty, Preview, Raster, Circle, Ellipse };
+enum Shape { Empty, Preview, Raster, Circle, Oval };
 enum FitResult { Success, TooFew, Degenerate };
 extern "C" {
     int side();

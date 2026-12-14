@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locus · Circle rasterization</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="bar"><img src="mark.svg" width="35" height="35" alt=""><strong>Locus</strong><span>Geometry lab</span>
+<a href="https://github.com/anilkumargadi27-hub/Articulus-Surgical">Source code ↗</a></div></header>
+<main>
+<aside>
+<nav aria-label="Problem"><a id="raster" href="#raster" aria-current="page">Rasterize</a><a id="fit" href="#fit">Fit points</a></nav>
+<section>
+<h1>Circle rasterization</h1>
+<p id="instructions">Press anywhere on the grid and drag to set the radius. Release to highlight the nearest points.</p>
+<div id="actions" hidden><button id="generate">Fit circle <kbd>G</kbd></button></div>
+<button id="reset"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 7"/></svg>Clear grid <kbd>C</kbd></button>
+</section>
+<section class="stats">
+<h2>Measurements</h2>
+<dl>
+<div><dt>Center (x, y)</dt><dd id="center">—</dd></div>
+<div><dt><i></i>Radius</dt><dd id="radius">—</dd></div>
+<div class="bounds"><dt><i></i>Inner radius</dt><dd id="inner">—</dd></div>
+<div class="bounds"><dt><i></i>Outer radius</dt><dd id="outer">—</dd></div>
+</dl>
+<small>Values in grid units · Origin at top left</small>
+</section>
+</aside>
+<article>
+<div class="heading"><b><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><defs><pattern id="p" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="currentColor"/></pattern></defs><rect width="18" height="18" fill="url(#p)"/></svg>20 × 20 grid</b><span id="total">0 selected</span></div>
+<canvas width="600" height="600" tabindex="0" aria-label="Point grid" aria-describedby="instructions status">This demo requires a browser with Canvas support.</canvas>
+<div id="status" role="status">Loading geometry…</div>
+</article>
+</main>
+</body></html>
