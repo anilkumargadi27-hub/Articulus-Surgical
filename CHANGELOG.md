@@ -9,3 +9,5 @@
 - Added optional ellipse fitting, browser and Windows controls, and native GUI subsystem linking.
 
 - Documented local builds, geometry derivations and controls with an actual browser capture.
+
+- Recorded clean-clone, numerical and logged-out deployment checks in the verification report.

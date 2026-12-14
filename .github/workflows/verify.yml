@@ -1,0 +1,31 @@
+name: Verify geometry
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh test.sh
+      - run: node --input-type=module --check < site/app.js
+      - run: python -m pip install --target .tools ziglang==0.13.0
+      - run: sh build.sh && git diff --exit-code -- site/geometry.wasm
+      - run: sh windows.sh
+
+  assignment-tag:
+    if: github.event.head_commit.message == 'test: verify assignment and record release evidence'
+    needs: geometry
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the assignment tag without replacing an existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.0-assignment -f sha="$GITHUB_SHA"
