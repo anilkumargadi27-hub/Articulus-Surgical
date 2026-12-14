@@ -75,7 +75,16 @@ with sync_playwright() as engine:
         assert text("#radius")=="5.00" and text("#center")=="10.00, 10.00"
         page.keyboard.press("C")
         assert colors()==[400,0,0] and text("#radius")=="—"
+        page.keyboard.press("e")
+        assert "five" in text("#status")
+        for x,y in [(1,1),(17,17),(5,13),(13,5),(1,9),(9,1),(9,17),(17,9)]:
+            tap(*point(x,y))
+        page.click("#ellipse")
+        assert text("#metric")=="Semi-major" and float(text("#radius"))>float(text("#minor"))
+        assert colors()[1]>100
+        page.click("#reset")
+        assert colors()==[400,0,0]
         assert not errors, errors
-        print(width, "PASS grid, drag, bounds, resize, reset, toggle, invalid input, fit, clear. No browser errors.")
+        print(width, "PASS grid, drag, bounds, resize, reset, toggle, invalid input, circle, ellipse, clear. No browser errors.")
         page.close()
     browser.close()

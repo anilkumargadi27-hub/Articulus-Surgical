@@ -19,4 +19,8 @@ extern "C" {
     void release(double x, double y);
     void toggle(double x, double y);
     int fitCircle();
+    int fitEllipse();
+    double minorAxis();
+    double axisX();
+    double axisY();
 }

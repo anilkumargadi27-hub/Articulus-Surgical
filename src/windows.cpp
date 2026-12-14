@@ -2,11 +2,12 @@
 #include <windows.h>
 #include <windowsx.h>
 #include "geometry.h"
+#include <math.h>
 
 namespace {
 #ifdef FIT_POINTS
 const bool fitting = true;
-const char title[] = "Locus | Click points, G to fit, C to clear";
+const char title[] = "Locus | Click points, G circle, E ellipse, C clear";
 #else
 const bool fitting = false;
 const char title[] = "Locus | Drag to rasterize a circle";
@@ -35,6 +36,22 @@ void ring(HDC dc, const View& view, double radiusUnits, COLORREF color, int widt
     DeleteObject(pen);
 }
 
+void drawEllipse(HDC dc, const View& view, COLORREF color) {
+    const int slices = 256;
+    POINT path[slices+1];
+    for (int i=0; i<=slices; ++i) {
+        const double t=2*acos(-1.0)*i/slices;
+        const double u=radius()*cos(t), v=minorAxis()*sin(t);
+        path[i].x=view.x(centerX()+u*axisX()-v*axisY());
+        path[i].y=view.y(centerY()+u*axisY()+v*axisX());
+    }
+    HPEN pen=CreatePen(PS_SOLID,3,color);
+    HGDIOBJ old=SelectObject(dc,pen);
+    Polyline(dc,path,slices+1);
+    SelectObject(dc,old);
+    DeleteObject(pen);
+}
+
 void draw(HWND window, const View& view) {
     PAINTSTRUCT paint;
     HDC surface = BeginPaint(window,&paint);
@@ -54,7 +71,8 @@ void draw(HWND window, const View& view) {
         Ellipse(dc,x-d,y-d,x+d+1,y+d+1);
     }
     SelectObject(dc,GetStockObject(NULL_BRUSH));
-    if (shape()!=Empty) ring(dc,view,radius(),blue,shape()==Preview ? 1 : 4);
+    if (shape()==Oval) drawEllipse(dc,view,blue);
+    else if (shape()!=Empty) ring(dc,view,radius(),blue,shape()==Preview ? 1 : 4);
     if (shape()==Raster && count()) {
         ring(dc,view,inner(),red,1);
         ring(dc,view,outer(),red,1);
@@ -92,6 +110,8 @@ LRESULT CALLBACK events(HWND window,UINT event,WPARAM key,LPARAM data) {
     case WM_KEYDOWN:
         if (key==VK_ESCAPE) { DestroyWindow(window); return 0; }
         if (key=='C') { clearGrid(); ReleaseCapture(); SetWindowTextA(window,title); }
+        if (fitting && key=='E')
+            SetWindowTextA(window,fitEllipse()==Success ? title : "Select five or more points around an ellipse");
         if (fitting && key=='G')
             SetWindowTextA(window,fitCircle()==Success ? title : "Select three or more non-collinear points");
         break;

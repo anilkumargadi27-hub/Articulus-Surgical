@@ -23,7 +23,9 @@ button{justify-content:center;width:100%;background:white;color:#2d3d57;border:1
 button:hover{background:#eef3fd}
 button:disabled{opacity:.55;cursor:default}
 kbd{border:1px solid;border-radius:4px;padding:1px 5px;font-size:11px;opacity:.8}
-#generate{background:var(--blue);color:white;border-color:transparent;margin-bottom:10px}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#actions button{gap:6px}
+#generate{background:var(--blue);color:white;border-color:transparent}
 #generate:hover{background:#143db5}
 h2{font-size:16px}
 dl{margin:12px 0 16px}

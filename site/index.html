@@ -10,21 +10,22 @@
 </head>
 <body>
 <header><div class="bar"><img src="mark.svg" width="35" height="35" alt=""><strong>Locus</strong><span>Geometry lab</span>
-<a href="https://github.com/anilkumargadi27-hub/Articulus-Surgical">Source code ↗</a></div></header>
+<a href="https://github.com/anilkumargadi27-hub/Articulus-Surgical">Source code &#8599;&#65038;</a></div></header>
 <main>
 <aside>
 <nav aria-label="Problem"><a id="raster" href="#raster" aria-current="page">Rasterize</a><a id="fit" href="#fit">Fit points</a></nav>
 <section>
 <h1>Circle rasterization</h1>
 <p id="instructions">Press anywhere on the grid and drag to set the radius. Release to highlight the nearest points.</p>
-<div id="actions" hidden><button id="generate">Fit circle <kbd>G</kbd></button></div>
+<div id="actions" hidden><button id="generate">Fit circle <kbd>G</kbd></button><button id="ellipse">Fit ellipse <kbd>E</kbd></button></div>
 <button id="reset"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 7"/></svg>Clear grid <kbd>C</kbd></button>
 </section>
 <section class="stats">
 <h2>Measurements</h2>
 <dl>
 <div><dt>Center (x, y)</dt><dd id="center">—</dd></div>
-<div><dt><i></i>Radius</dt><dd id="radius">—</dd></div>
+<div><dt><i></i><span id="metric">Radius</span></dt><dd id="radius">—</dd></div>
+<div id="minorRow" hidden><dt><i></i>Semi-minor</dt><dd id="minor">—</dd></div>
 <div class="bounds"><dt><i></i>Inner radius</dt><dd id="inner">—</dd></div>
 <div class="bounds"><dt><i></i>Outer radius</dt><dd id="outer">—</dd></div>
 </dl>

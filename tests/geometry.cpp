@@ -45,4 +45,27 @@ int main() {
     clearGrid();
     assert(count()==0 && shape()==Empty);
     std::puts("PASS toggle, invalid fits, exact and noisy circle, clear");
+
+    assert(fitEllipse()==TooFew);
+    for (int i=0;i<5;++i) toggle(i,i);
+    assert(fitEllipse()==Degenerate);
+    clearGrid();
+    for (int x=-5;x<=5;++x)
+        for (int y=-5;y<=5;++y)
+            if (x*x+y*y==25) toggle(9+x,9+y);
+    assert(fitEllipse()==Success && close(radius(),5) && close(minorAxis(),5));
+    clearGrid();
+    // x^2/25 + y^2/100 = 1
+    for (int x=-5;x<=5;++x)
+        for (int y=-8;y<=8;++y)
+            if (4*x*x+y*y==100) toggle(9+x,9+y);
+    assert(fitEllipse()==Success && close(radius(),10) && close(minorAxis(),5));
+    assert(close(std::abs(axisY()),1));
+    clearGrid();
+    const int points[][2]={{1,1},{17,17},{5,13},{13,5},{1,9},{9,1},{9,17},{17,9}};
+    for (int i=0;i<8;++i) toggle(points[i][0],points[i][1]);
+    assert(fitEllipse()==Success && shape()==Oval);
+    assert(close(centerX(),9) && close(centerY(),9));
+    assert(close(axisX()*axisY(),0.5) && radius()>minorAxis());
+    std::puts("PASS ellipse, singular input, circular limit, vertical and rotated axes");
 }

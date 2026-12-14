@@ -5,3 +5,5 @@
 - Implemented and tested C++ rasterization and circle fitting, with a standalone WebAssembly build.
 
 - Added native Windows targets, the browser canvas, interaction tests and a Render Blueprint.
+
+- Added optional ellipse fitting, browser and Windows controls, and native GUI subsystem linking.

@@ -16,6 +16,7 @@ struct Board {
     int total;
     Shape kind;
     double x, y, r, low, high;
+    double minor, ux, uy;
 };
 
 // A single board per native window or WebAssembly instance.
@@ -128,5 +129,74 @@ int fitCircle() {
     board.y = my + v;
     board.r = sqrt(distance2(u,v) + (xx+yy) / board.total);
     board.kind = Circle;
+    return Success;
+}
+
+double minorAxis() { return board.minor; }
+double axisX() { return board.ux; }
+double axisY() { return board.uy; }
+
+namespace {
+// Reduce a 5x6 augmented system in place, choosing the strongest remaining
+// pivot in each column. Grid coordinates are centered and scaled first.
+const int Terms = 5;
+bool solve(double (&matrix)[Terms][Terms+1]) {
+    for (int col=0; col<Terms; ++col) {
+        int best = col;
+        for (int row=col+1; row<Terms; ++row)
+            if (magnitude(matrix[row][col]) > magnitude(matrix[best][col])) best=row;
+        const double pivot = matrix[best][col];
+        if (magnitude(pivot) <= Tolerance * board.total) return false;
+        for (int j=col; j<=Terms; ++j) {
+            const double tmp = matrix[best][j];
+            matrix[best][j] = matrix[col][j];
+            matrix[col][j] = tmp / pivot;
+        }
+        for (int row=0; row<Terms; ++row) {
+            if (row==col) continue;
+            const double factor=matrix[row][col];
+            for (int j=col; j<=Terms; ++j) matrix[row][j] -= factor*matrix[col][j];
+        }
+    }
+    return true;
+}
+}
+
+int fitEllipse() {
+    board.kind = Empty;
+    if (board.total < Terms) return TooFew;
+    double mx, my;
+    centroid(mx,my);
+    const double scale = Side / 2.0;
+    double system[Terms][Terms+1] = {};
+    for (int i=0; i<Size; ++i) {
+        if (!board.marked[i]) continue;
+        const double x = (i%Side-mx)/scale, y = (i/Side-my)/scale;
+        // Fix the trace of the quadratic form at two, removing scale ambiguity.
+        const double row[] = {x*x-y*y, 2*x*y, x, y, 1, -distance2(x,y)};
+        for (int j=0; j<Terms; ++j)
+            for (int k=0; k<=Terms; ++k) system[j][k] += row[j]*row[k];
+    }
+    if (!solve(system)) return Degenerate;
+    const double a=system[0][Terms], b=system[1][Terms];
+    const double d=system[2][Terms], e=system[3][Terms], f=system[4][Terms];
+    const double spread=sqrt(distance2(a,b));
+    if (spread >= 1 - Tolerance) return Degenerate;
+    const double det=1-square(spread);
+    const double x = (b*e-(1-a)*d)/(2*det);
+    const double y = (b*d-(1+a)*e)/(2*det);
+    const double level = -f-(x*d+y*e)/2;
+    if (level <= Tolerance) return Degenerate;
+    // Choose the longer equivalent eigenvector to avoid cancellation.
+    const double vx = a>0 ? -b : spread-a;
+    const double vy = a>0 ? spread+a : -b;
+    const double length=sqrt(distance2(vx,vy));
+    board.ux = length>Tolerance ? vx/length : 1;
+    board.uy = length>Tolerance ? vy/length : 0;
+    board.x = mx+scale*x;
+    board.y = my+scale*y;
+    board.r = scale*sqrt(level/(1-spread));
+    board.minor = scale*sqrt(level/(1+spread));
+    board.kind = Oval;
     return Success;
 }
